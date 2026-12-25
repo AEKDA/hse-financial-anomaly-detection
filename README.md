@@ -7,8 +7,11 @@
 ## Стек
 
 - Архитектура: 3 микросервиса (Database-per-Service), внутренний REST API (JSON / OpenAPI 3.0)
+- Подсистема 3.1 (`services/operation-intake`) — Kotlin, Spring Boot, PostgreSQL, Apache Kafka
+  - Щербина Семен (@s1zenly) — приём и подготовка финансовых операций
+  - Для надёжной передачи операций на анализ планируется Transactional Outbox. Сервис сохранит операцию и событие в одной транзакции PostgreSQL и повторит публикацию в Kafka, если не получит подтверждения
 - Подсистема 3.2 (`services/anomaly-detector`): Go, PostgreSQL 16
-- Подсистемы 3.1 и 3.3: заполняются ответственными участниками
+- Стек подсистемы 3.3 укажет ответственный участник
 - Инфраструктура: Docker, Docker Compose, GitHub Actions
 
 ## Установка
